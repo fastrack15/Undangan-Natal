@@ -129,7 +129,7 @@
 
   <body>
     <!-- audio -->
-    <audio autoplay loop>
+   <audio id="bgmusic" loop>
       <source src="asset/song.mp3" type="audio/mpeg" />
     </audio>
 
@@ -214,6 +214,12 @@
         .addEventListener("click", function () {
           const cover = document.getElementById("cover");
           const content = document.getElementById("content");
+             const music = document.getElementById("bgmusic");
+
+          // Try to play music (allowed because triggered by user click)
+          music.play().catch((err) => {
+            console.log("Autoplay blocked:", err);
+          });
 
           cover.classList.add("fade-out"); // animate out
           setTimeout(() => {
@@ -263,3 +269,4 @@
     </script>
   </body>
 </html>
+
