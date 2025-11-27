@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Undangan Natal</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background-color: #f8f9fa;
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Fade-in & Fade-out Animations (NEW) */
+      .fade-out {
+        animation: fadeOut 1s forwards;
+      }
+      .fade-in {
+        animation: fadeIn 1.2s forwards;
+      }
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* COVER PAGE */
+      #cover {
+        position: fixed;
+        inset: 0;
+        background: url("https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=900&q=80")
+          center/cover no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        color: white;
+        z-index: 9999;
+      }
+      #cover-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+      }
+      #cover-content {
+        z-index: 10;
+      }
+
+      /* HERO */
+      .hero {
+        background-size: cover;
+        background-position: center;
+        height: 360px;
+        position: relative;
+        color: white;
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* COUNTDOWN */
+      #countdown span {
+        font-size: 1.6rem;
+        font-weight: bold;
+        display: inline-block;
+        min-width: 60px;
+      }
+
+      /* Snow Animation (UPDATED) */
+      #snow-container {
+        position: fixed; /* NEW */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 99999; /* NEW - snowflakes now above everything */
+      }
+
+      .snowflake {
+        position: absolute;
+        top: -10px;
+        color: white;
+        font-size: 1em;
+        pointer-events: none;
+        animation: fall linear infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10px) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- audio -->
+    <audio autoplay loop>
+      <source src="asset/song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- ❄ Snow Container -->
+    <div id="snow-container"></div>
+
+    <!-- COVER PAGE (halaman awal) -->
+    <section id="cover">
+      <div id="cover-overlay"></div>
+      <div id="cover-content">
+        <h1 class="fw-bold mb-3">Undangan Natal</h1>
+        <p class="lead">
+          Dengan sukacita kami mengundang Anda<br />menghadiri Perayaan Natal
+        </p>
+
+        <button id="open-btn" class="btn btn-light btn-lg shadow fw-bold">
+          Buka Undangan
+        </button>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main
+      id="content"
+      style="background-color: rgb(202, 30, 30); display: none"
+    >
+      <!-- HERO -->
+      <section class="hero" style="background-image: url('asset/picture1.jpg')">
+        <div class="hero-overlay">
+          <h1 class="fw-bold">Merry Christmas</h1>
+          <p class="lead">“Glory to God in the highest, and on earth peace.”</p>
+        </div>
+      </section>
+
+      <div class="container py-4">
+        <!-- COUNTDOWN -->
+        <div class="text-center my-4">
+          <h4 class="fw-bold text-white">Menuju Perayaan Natal</h4>
+          <div id="countdown" class="mt-2 text-white">
+            <span id="days">0</span> Hari <span id="hours">0</span> Jam
+            <span id="minutes">0</span> Menit <span id="seconds">0</span> Detik
+          </div>
+        </div>
+
+        <!-- DETAIL ACARA -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h4 class="fw-bold text-center mb-3">Detail Acara</h4>
+            <p><strong>Tanggal:</strong> 25 Desember 2024</p>
+            <p><strong>Waktu:</strong> 18.00 WIB</p>
+            <p><strong>Tempat:</strong> Gereja Bethany Peace Center</p>
+          </div>
+        </div>
+
+        <!-- GOOGLE MAPS -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h4 class="fw-bold text-center mb-3">Lokasi</h4>
+            <div class="ratio ratio-16x9">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d991.5346163959783!2d106.87206566333772!3d-6.245477078398722!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f30f698ad1d3%3A0x3fbbfb6f9bcf4e43!2sPT%20Hutama%20Karya%20(Persero)!5e0!3m2!1sen!2sid!4v1764237112220!5m2!1sen!2sid"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="text-center py-3 text-white">
+        &copy; 2025 Perayaan Natal. Damai dan sukacita bagi kita semua.
+      </footer>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // COVER BUTTON WITH ANIMATION (UPDATED)
+      document
+        .getElementById("open-btn")
+        .addEventListener("click", function () {
+          const cover = document.getElementById("cover");
+          const content = document.getElementById("content");
+
+          cover.classList.add("fade-out"); // animate out
+          setTimeout(() => {
+            cover.style.display = "none";
+            content.style.display = "block";
+            content.classList.add("fade-in"); // animate in
+          }, 900);
+        });
+
+      // COUNTDOWN
+      const eventDate = new Date("Dec 25, 2025 00:00:00").getTime();
+      setInterval(function () {
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        document.getElementById("days").innerHTML = Math.floor(
+          distance / (1000 * 60 * 60 * 24)
+        );
+        document.getElementById("hours").innerHTML = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        document.getElementById("minutes").innerHTML = Math.floor(
+          (distance % (1000 * 60 * 60)) / (1000 * 60)
+        );
+        document.getElementById("seconds").innerHTML = Math.floor(
+          (distance % (1000 * 60)) / 1000
+        );
+      }, 1000);
+
+      // SNOW EFFECT GENERATOR (UPDATED)
+      function createSnow() {
+        const snow = document.createElement("div");
+        snow.classList.add("snowflake");
+        snow.innerHTML = "❄";
+
+        snow.style.left = Math.random() * window.innerWidth + "px";
+        snow.style.animationDuration = 4 + Math.random() * 5 + "s";
+        snow.style.fontSize = 12 + Math.random() * 14 + "px";
+
+        document.getElementById("snow-container").appendChild(snow);
+
+        setTimeout(() => {
+          snow.remove();
+        }, 9000);
+      }
+      setInterval(createSnow, 150);
+    </script>
+  </body>
+</html>
